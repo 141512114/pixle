@@ -24,6 +24,7 @@
             "index": "projects/pixle-game/src/index.html",
             "browser": "projects/pixle-game/src/main.ts",
             "tsConfig": "projects/pixle-game/tsconfig.app.json",
+            "externalDependencies": ["assets/*"],
             "inlineStyleLanguage": "scss",
             "assets": [
               "projects/pixle-game/src/.htaccess",
@@ -32,11 +33,6 @@
                 "glob": "**/*",
                 "input": "projects/pixle-game/public",
                 "output": "/"
-              },
-              {
-                "glob": "**/*",
-                "input": "local/twemoji",
-                "output": "/twemoji"
               }
             ],
             "styles": [
@@ -126,6 +122,7 @@
             "outputPath": "dist/pixle-landing",
             "index": "projects/pixle-landing/src/index.html",
             "tsConfig": "projects/pixle-landing/tsconfig.app.json",
+            "externalDependencies": ["assets/*"],
             "assets": [
               "projects/pixle-landing/src/.htaccess",
               "projects/pixle-landing/src/assets",
@@ -133,11 +130,6 @@
                 "glob": "**/*",
                 "input": "projects/pixle-landing/public",
                 "output": "/"
-              },
-              {
-                "glob": "**/*",
-                "input": "local/twemoji",
-                "output": "/twemoji"
               }
             ],
             "styles": [
