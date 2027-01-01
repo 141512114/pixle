@@ -1,9 +1,11 @@
 import {
+  afterNextRender,
   AfterViewInit,
   Component,
   DestroyRef,
   DOCUMENT,
   inject,
+  Injector,
   OnInit,
   signal,
   viewChild,
@@ -68,6 +70,7 @@ export class PixGameComponent implements OnInit, AfterViewInit {
   private readonly location = inject(Location);
   private readonly document = inject(DOCUMENT);
   private readonly window = inject(WINDOW);
+  private readonly injector = inject(Injector);
 
   constructor() {
     // Pending timers must not touch the game after the component is gone (e.g. on reload)
@@ -188,8 +191,8 @@ export class PixGameComponent implements OnInit, AfterViewInit {
     CookieService.cookie_consent.next(paket);
     this.cookie_popup_is_closed.set(this.cookie_alert()?.popup_is_closed ?? true);
     CookieService.createCookie('cookie_consent', String(paket));
-    // Start the game
-    this.initGame();
+    // Start the game once the grid and the match status popup are rendered
+    afterNextRender(() => this.initGame(), { injector: this.injector });
   }
 
   /**
