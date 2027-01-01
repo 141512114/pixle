@@ -1,16 +1,8 @@
 import { IPopUp } from '@interface/popup-message.interface';
-import { SUPPORT_EMAIL } from '../app.component';
 
 export const MISSING_PIXLE_MSG: IPopUp = {
   headline: 'Missing pixle data!',
-  message_body:
-    "Something went wrong while creating today's pixle.<br>" +
-    'If this keeps happening, please let us know:<br>' +
-    '<a class="share-via-mail" href="mailto:' +
-    SUPPORT_EMAIL +
-    '">' +
-    SUPPORT_EMAIL +
-    '</a>',
+  message_body: "Something went wrong while creating today's pixle.",
 };
 export const SUCCESS_PIXLE_MSG: IPopUp = {
   headline: 'Congratulations!',

@@ -17,8 +17,6 @@ import { PIXLE_LINKS } from '@typescript/pixle-links';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { RouterOutlet } from '@angular/router';
 
-export const SUPPORT_EMAIL: string = 'support@nani-games.net';
-
 const COOLDOWN_TOUCH: number = 75;
 
 @Component({

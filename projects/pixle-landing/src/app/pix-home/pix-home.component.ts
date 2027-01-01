@@ -2,8 +2,6 @@ import { Component, DOCUMENT, inject } from '@angular/core';
 import { PIXLE_LINKS } from '@typescript/pixle-links';
 import { PixHeroGridComponent } from '../pix-hero-grid/pix-hero-grid.component';
 
-const SUPPORT_EMAIL: string = 'support@nani-games.net';
-
 @Component({
   selector: 'app-pix-home',
   templateUrl: './pix-home.component.html',
@@ -11,7 +9,6 @@ const SUPPORT_EMAIL: string = 'support@nani-games.net';
   imports: [PixHeroGridComponent],
 })
 export class PixHomeComponent {
-  support_email: string = SUPPORT_EMAIL;
   readonly links = PIXLE_LINKS;
   private readonly document = inject(DOCUMENT);
 

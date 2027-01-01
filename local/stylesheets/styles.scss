@@ -246,11 +246,6 @@ button {
     background-color: themes.theme-color(2);
   }
 
-  &.share-via-mail {
-    color: var(--link);
-    background-color: transparent;
-  }
-
   @extend .highlight-btn;
 }
 
