@@ -17,4 +17,4 @@ Tägliches Emoji-Rätsel im Browser. Angular 22 (Standalone, Signals, ohne zone.
 
 ## Projektwissen
 
-Entscheidungen und bekannte Fallstricke liegen im Obsidian-Vault, nicht in diesem Repo. Beim Sitzungsstart lädt ein Hook den aktuellen Stand und die globalen Git-Regeln.
+Specs, Pläne, Entscheidungen und bekannte Fallstricke liegen im Obsidian-Vault, nicht in diesem Repo. Beim Sitzungsstart lädt ein Hook den aktuellen Stand und die globalen Git-Regeln.
