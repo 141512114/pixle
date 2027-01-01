@@ -65,10 +65,6 @@ section#about {
     hyphens: auto;
     text-align: left;
 
-    .share-via-mail {
-      hyphens: none;
-    }
-
     @media only screen and (min-width: $breakpoint_xsm) {
       text-align: justify;
     }
