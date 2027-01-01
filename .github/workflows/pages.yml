@@ -50,3 +50,24 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Keep only the newest github-pages entry in the deployment list
+  cleanup:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      deployments: write
+
+    steps:
+      - name: Delete old deployments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          ids=$(gh api "repos/$REPO/deployments?environment=github-pages&per_page=100" --jq '.[1:][].id')
+          for id in $ids; do
+            # GitHub refuses to delete active deployments
+            gh api "repos/$REPO/deployments/$id/statuses" -f state=inactive --silent
+            gh api -X DELETE "repos/$REPO/deployments/$id"
+          done
